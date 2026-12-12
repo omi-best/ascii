@@ -6,7 +6,7 @@ const profile = {
     { label: 'OS', value: 'Arch Linux x86_64' },
     { label: 'Kernel', value: 'Linux' },
     { label: 'Uptime', value: '16 years' },
-    { label: 'Packages', value: 'bash' },
+    { label: 'Packages', value: '44(flatpak), 12(mentalbaggage), 1588(pacman)' },
     { label: 'Shell', value: 'bash' },
 
     { label: 'Terminal', value: 'ghostty' },
