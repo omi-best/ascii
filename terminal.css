@@ -1,8 +1,7 @@
 :root {
   color-scheme: dark;
   --ground: #111117;
-  --window: rgb(13 14 22 / 92%);
-  --titlebar: #1c1e2b;
+  --window: rgb(13 14 22 / 52%);
   --line: #36384a;
   --text: #eeeef8;
   --muted: #a8a9be;
@@ -39,7 +38,7 @@ body {
 .terminal {
   pointer-events: auto;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   width: min(100%, 52rem);
   height: min(33.5rem, calc(100svh - 1.5rem));
   min-height: 17rem;
@@ -47,32 +46,12 @@ body {
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   background: var(--window);
-  box-shadow: 0 1.75rem 5rem #07070eaa;
+  box-shadow: 0 1rem 3rem rgb(7 7 14 / 38%);
   font-size: 0.9375rem;
   line-height: 1.55;
 }
 
-.terminal-titlebar {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 2.8rem;
-  padding-inline: 1.3rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--titlebar);
-}
-
-.terminal-icon {
-  color: var(--blue);
-  font-weight: 700;
-}
-
-.terminal-titlebar h1 {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
+.terminal-titlebar { display: none; }
 
 .terminal-output {
   overflow: auto;
@@ -192,7 +171,6 @@ a:focus-visible { outline: 1px solid var(--violet); outline-offset: 3px; }
 }
 
 @media (max-width: 38rem) {
-  .terminal-titlebar { padding-inline: 1rem; }
   .terminal-output, .terminal-input, .terminal-hint { padding-inline: 1rem; }
   .terminal-input input { font-size: 1rem; }
 }
