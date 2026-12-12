@@ -37,12 +37,12 @@ body {
 
 .terminal {
   pointer-events: auto;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  padding: 1.35rem 1.5rem 0.75rem;
   width: min(100%, 52rem);
   height: min(33.5rem, calc(100svh - 1.5rem));
   min-height: 17rem;
-  overflow: hidden;
+  overflow: auto;
+  scrollbar-color: var(--line) transparent;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   background: var(--window);
@@ -51,14 +51,8 @@ body {
   line-height: 1.55;
 }
 
-.terminal-titlebar { display: none; }
-
-.terminal-output {
-  overflow: auto;
-  padding: 1.35rem 1.5rem 0.75rem;
-  overflow-wrap: anywhere;
-  scrollbar-color: var(--line) transparent;
-}
+.terminal-output { overflow-wrap: anywhere; }
+.terminal-output:not(:empty) + .terminal-input { margin-top: 0.6rem; }
 
 .terminal-output:focus-visible {
   outline: 1px solid var(--violet);
@@ -127,7 +121,6 @@ body {
   display: flex;
   align-items: baseline;
   gap: 0.625rem;
-  padding: 0.6rem 1.5rem;
 }
 
 .terminal-input label { flex: none; }
@@ -137,7 +130,6 @@ body {
   min-width: 0;
   padding: 0;
   border: none;
-  border-bottom: 1px solid transparent;
   border-radius: 0;
   color: inherit;
   caret-color: var(--blue);
@@ -145,19 +137,8 @@ body {
   font: inherit;
 }
 
-.terminal-input input:focus {
-  outline: none;
-  border-bottom-color: var(--line);
-}
+.terminal-input input:focus { outline: none; }
 
-.terminal-hint {
-  margin: 0;
-  padding: 0.1rem 1.5rem 0.85rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-kbd { font: inherit; color: var(--text); }
 a:focus-visible { outline: 1px solid var(--violet); outline-offset: 3px; }
 
 .sr-only {
@@ -171,7 +152,7 @@ a:focus-visible { outline: 1px solid var(--violet); outline-offset: 3px; }
 }
 
 @media (max-width: 38rem) {
-  .terminal-output, .terminal-input, .terminal-hint { padding-inline: 1rem; }
+  .terminal { padding-inline: 1rem; }
   .terminal-input input { font-size: 1rem; }
 }
 

@@ -25,22 +25,17 @@
 </head>
 <body>
   <main class="desktop">
-    <section class="terminal" aria-labelledby="terminal-title">
-      <header class="terminal-titlebar">
-        <span class="terminal-icon" aria-hidden="true">›_</span>
-        <h1 id="terminal-title">omi@arch: ~</h1>
-      </header>
+    <section class="terminal" aria-label="Terminal">
 
       <div id="output" class="terminal-output" role="log" aria-label="Terminal output" tabindex="0"></div>
 
       <form id="shell" class="terminal-input">
         <label class="prompt" for="command">
-          <span data-identity>omi@arch</span> <span class="directory">~</span> $
+          [<span data-identity>omi@arch</span> <span class="directory">~</span>]$
           <span class="sr-only">Command</span>
         </label>
-        <input id="command" type="text" aria-describedby="shell-hint" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <input id="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
       </form>
-      <p class="terminal-hint" id="shell-hint">Type <kbd>help</kbd> for commands.</p>
     </section>
   </main>
 

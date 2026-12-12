@@ -46,6 +46,7 @@ const palette = [
   '#81ccff', '#c7b4ff', '#82e0da', '#eeeef8',
 ];
 
+const terminal = document.querySelector('.terminal');
 const output = document.querySelector('#output');
 const form = document.querySelector('#shell');
 const input = document.querySelector('#command');
@@ -55,7 +56,6 @@ const history = [];
 let historyPosition = 0;
 let draft = '';
 
-document.querySelector('#terminal-title').textContent = `${identity}: ~`;
 document.querySelector('[data-identity]').textContent = identity;
 
 function renderFetch() {
@@ -97,7 +97,7 @@ function printCommand(command) {
   line.className = 'command-line';
   const prompt = document.createElement('span');
   prompt.className = 'prompt';
-  prompt.textContent = `${identity} ~ $ `;
+  prompt.textContent = `[${identity} ~]$ `;
   line.append(prompt, command);
   result.append(line);
   return result;
@@ -110,10 +110,11 @@ const commands = new Map([
   ['pwd', () => `/home/${profile.username}`],
 ]);
 
-function run(command, scroll = true) {
+function run(command) {
   const name = command.toLowerCase();
   if (name === 'clear') {
     output.replaceChildren();
+    terminal.scrollTop = 0;
     return;
   }
 
@@ -129,7 +130,7 @@ function run(command, scroll = true) {
   }
   output.append(result);
 
-  if (scroll) output.scrollTop = output.scrollHeight;
+  terminal.scrollTop = terminal.scrollHeight;
 }
 
 form.addEventListener('submit', (event) => {
@@ -157,8 +158,6 @@ input.addEventListener('keydown', (event) => {
   historyPosition = Math.max(0, Math.min(history.length, historyPosition + direction));
   input.value = history[historyPosition] ?? draft;
 });
-
-run('fastfetch', false);
 
 if (window.matchMedia('(pointer: fine)').matches) {
   input.focus({ preventScroll: true });
