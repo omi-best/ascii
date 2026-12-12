@@ -1,0 +1,208 @@
+:root {
+  color-scheme: dark;
+  --ground: #111117;
+  --window: rgb(13 14 22 / 92%);
+  --titlebar: #1c1e2b;
+  --line: #36384a;
+  --text: #eeeef8;
+  --muted: #a8a9be;
+  --blue: #81ccff;
+  --green: #a6e4a0;
+  --violet: #c7b4ff;
+  font-family: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  color: var(--text);
+  background: var(--ground);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  isolation: isolate;
+}
+
+.page-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 76% 48%, #1e1834 0%, var(--ground) 68%);
+}
+
+.desktop {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(0.75rem, 5vw, 3rem);
+  pointer-events: none;
+}
+
+.terminal {
+  pointer-events: auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: min(100%, 52rem);
+  height: min(33.5rem, calc(100svh - 1.5rem));
+  min-height: 17rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--window);
+  box-shadow: 0 1.75rem 5rem #07070eaa;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.terminal-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.8rem;
+  padding-inline: 1.3rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--titlebar);
+}
+
+.terminal-icon {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.terminal-titlebar h1 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.terminal-output {
+  overflow: auto;
+  padding: 1.35rem 1.5rem 0.75rem;
+  overflow-wrap: anywhere;
+  scrollbar-color: var(--line) transparent;
+}
+
+.terminal-output:focus-visible {
+  outline: 1px solid var(--violet);
+  outline-offset: -1px;
+}
+
+.command-result + .command-result { margin-top: 1rem; }
+.command-line { margin: 0 0 0.45rem; }
+.command-message { margin: 0; }
+
+.prompt { color: var(--green); }
+.directory { color: var(--violet); }
+
+.fetch {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(1.1rem, 4vw, 2.5rem);
+  align-items: start;
+  padding-block: 0.8rem 0.35rem;
+}
+
+.arch-logo {
+  margin: 0;
+  color: var(--blue);
+  font: inherit;
+  font-size: clamp(0.65rem, 1.6vw, 0.875rem);
+  font-weight: 700;
+  line-height: 1.13;
+  white-space: pre;
+}
+
+.fetch-info { margin-top: 0.3rem; }
+
+.fetch-title {
+  width: fit-content;
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px dashed var(--muted);
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.fetch-fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.22rem 0.9rem;
+  margin: 0;
+}
+
+.fetch-fields dt { color: var(--blue); }
+.fetch-fields dd { margin: 0; }
+.fetch-fields a { color: var(--violet); text-underline-offset: 0.22em; }
+
+.colors {
+  display: flex;
+  margin-top: 1.15rem;
+}
+
+.colors span {
+  width: 1.15rem;
+  height: 0.65rem;
+  background: var(--swatch);
+}
+
+.terminal-input {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  padding: 0.6rem 1.5rem;
+}
+
+.terminal-input label { flex: none; }
+
+.terminal-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  color: inherit;
+  caret-color: var(--blue);
+  background: transparent;
+  font: inherit;
+}
+
+.terminal-input input:focus {
+  outline: none;
+  border-bottom-color: var(--line);
+}
+
+.terminal-hint {
+  margin: 0;
+  padding: 0.1rem 1.5rem 0.85rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+kbd { font: inherit; color: var(--text); }
+a:focus-visible { outline: 1px solid var(--violet); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 38rem) {
+  .terminal-titlebar { padding-inline: 1rem; }
+  .terminal-output, .terminal-input, .terminal-hint { padding-inline: 1rem; }
+  .terminal-input input { font-size: 1rem; }
+}
+
+@media (max-width: 31rem) {
+  .fetch { grid-template-columns: 1fr; gap: 0.8rem; }
+  .arch-logo { font-size: 0.65rem; }
+}
+
+
+* {
+  cursor: crosshair !important;
+}

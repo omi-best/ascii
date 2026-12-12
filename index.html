@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<style>
+  html:root,
+  html:root * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 32 32'%3E%3Cpath d='M16 1v10M16 21v10M1 16h10M21 16h10' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, crosshair !important;
+  }
+</style>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111117">
+  <meta name="description" content="omi's terminal">
+  <title>Nilam’s terminal</title>
+  <link rel="stylesheet" href="terminal.css">
+  <script type="importmap">
+    { "imports": { "asciify-engine/kit": "./vendor/asciify-kit.js" } }
+  </script>
+  <script type="module" src="hero.js"></script>
+  <script type="module" src="terminal.js"></script>
+</head>
+<body>
+  <main class="desktop">
+    <section class="terminal" aria-labelledby="terminal-title">
+      <header class="terminal-titlebar">
+        <span class="terminal-icon" aria-hidden="true">›_</span>
+        <h1 id="terminal-title">nilam@arch: ~</h1>
+      </header>
+
+      <div id="output" class="terminal-output" role="log" aria-label="Terminal output" tabindex="0"></div>
+
+      <form id="shell" class="terminal-input">
+        <label class="prompt" for="command">
+          <span data-identity>nilam@arch</span> <span class="directory">~</span> $
+          <span class="sr-only">Command</span>
+        </label>
+        <input id="command" type="text" aria-describedby="shell-hint" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      </form>
+      <p class="terminal-hint" id="shell-hint">Type <kbd>help</kbd> for commands.</p>
+    </section>
+  </main>
+
+  <template id="fetch-template">
+    <div class="fetch">
+      <pre class="arch-logo" aria-hidden="true"></pre>
+      <div class="fetch-info">
+        <p class="fetch-title"></p>
+        <dl class="fetch-fields"></dl>
+        <div class="colors" aria-hidden="true"></div>
+      </div>
+    </div>
+  </template>
+
+  <noscript>Enable JavaScript to use the terminal.</noscript>
+</body>
+</html>
